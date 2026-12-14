@@ -9,7 +9,7 @@ const DISCORD_HOSTS = new Set([
   "discord.media"
 ]);
 
-app.setName("DanCord");
+app.setName("Dancord");
 
 function isDiscordUrl(value) {
   try {
@@ -95,7 +95,7 @@ function createCatalogWindow() {
 function installMenu() {
   const template = [
     {
-      label: "DanCord",
+      label: "Dancord",
       submenu: [
         { label: "Open Discord", click: () => createDiscordWindow() },
         { label: "Plugin directory", click: () => createCatalogWindow() },
@@ -116,7 +116,7 @@ function installMenu() {
       label: "Help",
       submenu: [
         {
-          label: "DanCord on GitHub",
+          label: "Dancord on GitHub",
           click: () => openExternal("https://github.com/sussyjhjhjhkhjo/unified-discord-client")
         },
         {

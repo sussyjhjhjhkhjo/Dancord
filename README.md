@@ -1,4 +1,4 @@
-# DanCord
+# Dancord
 
 A lightweight desktop wrapper for Discord's official web client, with a combined
 directory for the Equicord, Vencord, and Endcord plugin ecosystems.
@@ -15,9 +15,10 @@ npm start
 ## Download for Windows
 
 The GitHub Actions workflow builds a Windows installer on each push to `main`.
-Download the `DanCord-Windows-Installer` artifact from the latest successful
+Download the `Dancord-Windows-Installer` artifact from the latest successful
 [Windows build](https://github.com/sussyjhjhjhkhjo/unified-discord-client/actions/workflows/windows-build.yml).
 The installer is unsigned and may show a Windows SmartScreen warning.
+The app uses an original Dancord chat-bubble icon rather than Discord's logo.
 
 ## What this prototype does
 

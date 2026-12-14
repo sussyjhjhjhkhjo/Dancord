@@ -2,7 +2,7 @@
   "name": "dancord",
   "version": "0.1.0",
   "description": "A desktop wrapper for Discord's official web client with a plugin source directory",
-  "author": "DanCord contributors",
+  "author": "Dancord contributors",
   "main": "main.cjs",
   "private": true,
   "scripts": {
@@ -15,7 +15,11 @@
   },
   "build": {
     "appId": "org.dancord.client",
-    "productName": "DanCord",
+    "productName": "Dancord",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
     "asar": true,
     "files": [
       "main.cjs",
@@ -27,9 +31,6 @@
     ],
     "directories": {
       "output": "dist"
-    },
-    "win": {
-      "target": "nsis"
     },
     "nsis": {
       "oneClick": false,

@@ -1,4 +1,4 @@
-name: Build DanCord for Windows
+name: Build Dancord for Windows
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
       - run: npm run dist:win
       - uses: actions/upload-artifact@v4
         with:
-          name: DanCord-Windows-Installer
+          name: Dancord-Windows-Installer
           path: dist/*.exe
           if-no-files-found: error
           retention-days: 30
