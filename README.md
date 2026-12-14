@@ -1,4 +1,4 @@
-# Unified Discord Client
+# DanCord
 
 A lightweight browser-based launcher and combined directory for the Equicord,
 Vencord, and Endcord plugin ecosystems.
