@@ -1,0 +1,41 @@
+{
+  "name": "dancord",
+  "version": "0.1.0",
+  "description": "A desktop wrapper for Discord's official web client with a plugin source directory",
+  "author": "DanCord contributors",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.dancord.client",
+    "productName": "DanCord",
+    "asar": true,
+    "files": [
+      "main.cjs",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "README.md",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
