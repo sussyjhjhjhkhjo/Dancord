@@ -53,7 +53,7 @@
         </div>
 
         <div class="sidebar-footer">
-          <div class="avatar">U</div>
+          <div class="avatar">D</div>
           <div class="profile-copy">
             <strong>Local preview</strong>
             <span>Settings stay in this browser</span>
@@ -82,7 +82,7 @@
               <div class="orbit orbit-one"></div>
               <div class="orbit orbit-two"></div>
               <div class="orbit orbit-three"></div>
-              <div class="orbit-core">U</div>
+              <div class="orbit-core">D</div>
               <span class="orbit-node node-one">E</span>
               <span class="orbit-node node-two">V</span>
               <span class="orbit-node node-three">E</span>
@@ -117,6 +117,73 @@
 
             <div class="cards" id="source-cards" aria-live="polite"></div>
             <p class="empty-state" id="empty-state" hidden>No sources match that search. Try another name.</p>
+          </section>
+
+          <section class="catalog-section local-plugin-section" id="local-plugin">
+            <div class="section-heading local-heading">
+              <div>
+                <p class="eyebrow">DANCORD LOCAL PLUGIN</p>
+                <h2>Game Time Badge</h2>
+              </div>
+              <span class="local-only-label">LOCAL ONLY</span>
+            </div>
+            <div class="local-plugin-card">
+              <div class="local-plugin-copy">
+                <p>Preview a custom game-time badge inside DanCord. This is a local visual mockup; it does not change or broadcast your Discord activity.</p>
+                <div class="badge-fields">
+                  <label>
+                    <span>Game name</span>
+                    <input id="badge-game" type="text" maxlength="40" value="Sample Game">
+                  </label>
+                  <label>
+                    <span>Hours</span>
+                    <input id="badge-hours" type="number" min="0" max="99999" step="1" value="12">
+                  </label>
+                  <label>
+                    <span>Minutes</span>
+                    <input id="badge-minutes" type="number" min="0" max="59" step="1" value="34">
+                  </label>
+                </div>
+                <button class="reset-badge" id="reset-badge" type="button">Reset preview</button>
+              </div>
+              <div class="badge-preview" aria-live="polite">
+                <span class="badge-kicker">DANCORD PREVIEW</span>
+                <div class="badge-game-row">
+                  <div class="badge-game-icon" aria-hidden="true">G</div>
+                  <div>
+                    <strong id="badge-preview-game">Sample Game</strong>
+                    <span>Game activity</span>
+                  </div>
+                </div>
+                <div class="badge-time-row">
+                  <span>TIME PLAYED</span>
+                  <strong id="badge-preview-time">12h 34m</strong>
+                </div>
+                <span class="badge-local-note">Visible only in this preview</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="catalog-section soundboard-section" id="local-soundboard">
+            <div class="section-heading local-heading">
+              <div>
+                <p class="eyebrow">DANCORD LOCAL PLUGIN</p>
+                <h2>Soundboard</h2>
+              </div>
+              <span class="local-only-label">LOCAL PLAYBACK</span>
+            </div>
+            <div class="soundboard-card">
+              <p>Choose audio clips to play on this device. Playback stays local and is not sent to your voice channel or microphone.</p>
+              <div class="soundboard-toolbar">
+                <label class="upload-sounds" for="sound-files">Choose audio files</label>
+                <input id="sound-files" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.webm" multiple>
+                <button class="reset-badge" id="stop-sound" type="button" disabled>Stop playback</button>
+                <span id="sound-status" role="status" aria-live="polite">No clips loaded.</span>
+              </div>
+              <div class="sound-list" id="sound-list">
+                <p class="sound-empty">Your selected clips will appear here.</p>
+              </div>
+            </div>
           </section>
 
           <footer class="footer">
