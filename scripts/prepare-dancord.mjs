@@ -45,6 +45,7 @@ replaceRequired("desktop/src/common.ts", [
 ]);
 
 replaceRequired("desktop/src/icon.ts", [
+  ["// The app's icon: the EC logo, or Discord's for those who'd rather see that (Endcord's settings, Endcord Desktop only).", "// Dancord uses the supplied custom icon in the app, taskbar, tray and shortcuts."],
   ['export const APP_ICONS = ["endcord", "discord"] as const;', 'export const APP_ICONS = ["dancord"] as const;'],
   [': "endcord";', ': "dancord";'],
   ['const name = icon === "discord" ? "icon-discord" : "icon";', 'const name = "icon";'],
@@ -70,7 +71,8 @@ replaceRequired("desktop/src/tray.ts", [
 ]);
 
 replaceRequired("desktop/src/main.ts", [
-  ['join(USER_DATA, "Endcord")', 'join(USER_DATA, "Dancord")']
+  ['join(USER_DATA, "Endcord")', 'join(USER_DATA, "Dancord")'],
+  ["// Applies at once: windows, tray, taskbar and the shortcuts. The exe's own icon stays the EC logo", "// Applies the selected Dancord icon to windows, the tray, taskbar and shortcuts."]
 ]);
 
 replaceRequired("desktop/app.json", [
@@ -78,6 +80,7 @@ replaceRequired("desktop/app.json", [
 ]);
 
 replaceRequired("scripts/build/buildDesktopApp.mjs", [
+  ["// Electron and, on Windows, rcedit (which gives the exe Endcord's icon and name) come from their GitHub releases,", "// Electron and, on Windows, rcedit (which gives the exe Dancord's icon and name) come from their GitHub releases,"],
   ['EndcordDesktop-${target}', 'Dancord-${target}'],
   ['join(out, "EndcordDesktop.exe")', 'join(out, "Dancord.exe")'],
   ['join(out, "endcord-desktop")', 'join(out, "dancord")'],
@@ -90,7 +93,8 @@ replaceRequired("scripts/build/buildDesktopApp.mjs", [
   ['name: "endcord-desktop", productName: "Endcord Desktop"', 'name: "dancord", productName: "Dancord"'],
   ['join(out, "EndcordDesktopTrim.exe")', 'join(out, "DancordTrim.exe")'],
   ['copyFileSync(join(ROOT, "assets", "desktop_icon_discord.ico"), join(app, "icon-discord.ico"));', '// Dancord ships one app icon.'],
-  ['copyFileSync(join(ROOT, "assets", "desktop_icon_discord.png"), join(app, "icon-discord.png"));', '']
+  ['copyFileSync(join(ROOT, "assets", "desktop_icon_discord.png"), join(app, "icon-discord.png"));', ''],
+  ["// The EC logo with the panda; the installer keeps app_icon.ico", "// Dancord's supplied app icon; the installer icon remains unchanged."]
 ]);
 
 replaceRequired("src/components/settings/tabs/endcord/index.tsx", [
@@ -135,11 +139,10 @@ if (existsSync(userPlugins)) {
 
 const iconPath = join(root, "build", "icon.ico");
 const icon = readFileSync(iconPath);
-const pngOffset = icon.readUInt32LE(18);
-if (icon.subarray(pngOffset, pngOffset + 8).toString("hex") !== "89504e470d0a1a0a") {
-  throw new Error("build/icon.ico must contain a PNG image for Dancord's desktop assets.");
+const iconPng = readFileSync(join(root, "build", "icon.png"));
+if (iconPng.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") {
+  throw new Error("build/icon.png must be a PNG image for Dancord's desktop assets.");
 }
-const iconPng = icon.subarray(pngOffset);
 writeFileSync(join(staging, "assets", "desktop_icon.ico"), icon);
 writeFileSync(join(staging, "assets", "desktop_icon.png"), iconPng);
 

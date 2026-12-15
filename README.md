@@ -42,6 +42,11 @@ Dancord also includes a local-only game-time badge preview and soundboard in
 the `DancordLocalTools` plugin. The preview does not change Discord presence or
 reported playtime, and selected audio plays only on the local device.
 
+The `DancordProfileAudio` plugin can play a locally selected audio clip when a
+profile modal opens. `DancordStatusRotation` cycles through status labels in a
+local preview once per second; it does not update Discord presence or send
+status changes.
+
 Endcord, Endcord Desktop, Vencord, and Equicord are GPL-3.0-or-later projects.
 Dancord preserves their notices and license in the staged application. See
 `LICENSE` and `vendor/` for the upstream source and pinned revisions.
