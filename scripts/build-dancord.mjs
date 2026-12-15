@@ -5,13 +5,13 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const staging = resolve(root, "build", "staging", "endcord");
 
-function run(command, args) {
-  const result = spawnSync(command, args, { cwd: staging, stdio: "inherit", shell: process.platform === "win32" });
+function run(command, args, cwd = staging) {
+  const result = spawnSync(command, args, { cwd, stdio: "inherit", shell: process.platform === "win32" });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`${command} ${args.join(" ")} failed with exit code ${result.status}`);
 }
 
-run(process.execPath, [resolve(root, "scripts", "prepare-dancord.mjs")]);
+run(process.execPath, [resolve(root, "scripts", "prepare-dancord.mjs")], root);
 run("pnpm", ["install", "--frozen-lockfile"]);
 run("pnpm", ["build", "--standalone", "--disable-updater"]);
 run(process.execPath, ["scripts/build/buildDesktopApp.mjs"]);
