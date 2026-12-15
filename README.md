@@ -1,47 +1,47 @@
 # Dancord
 
-A lightweight desktop wrapper for Discord's official web client, with a combined
-directory for the Equicord, Vencord, and Endcord plugin ecosystems.
+Dancord is a Windows desktop client based on Endcord Desktop and its plugin
+runtime. Endcord is a Vencord fork and includes many plugins contributed by
+Equicord. The combined runtime ships Endcord's built-in plugin library; plugins
+exclusive to other forks may still need individual ports and are not assumed
+compatible.
 
-## Run from source
+## Build and run
 
-Requires Node.js 22 or newer.
+Requires Node.js 22 or newer, pnpm 11.9.0, and Git with submodule support.
 
 ```sh
-npm ci
+git clone --recurse-submodules https://github.com/sussyjhjhjhkhjo/unified-discord-client.git
+cd unified-discord-client
+npm run build:dancord
 npm start
 ```
 
+The build stages the pinned Endcord and Endcord Desktop sources, disables
+upstream self-updating, and produces a portable Windows app in
+`build/staging/endcord/dist/Dancord-win32-x64/`.
+
 ## Download for Windows
 
-The GitHub Actions workflow builds a Windows installer on each push to `main`.
-Download the `Dancord-Windows-Installer` artifact from the latest successful
+Download the `Dancord-Windows-Client` artifact from the latest successful
 [Windows build](https://github.com/sussyjhjhjhkhjo/unified-discord-client/actions/workflows/windows-build.yml).
-The installer is unsigned and may show a Windows SmartScreen warning.
-The app uses an original Dancord chat-bubble icon rather than Discord's logo.
+The artifact is a portable app ZIP, not an installer. It is unsigned and may
+show a Windows SmartScreen warning.
 
-## What this prototype does
+The app and tray use the supplied Dancord icon. Discord's proprietary client
+files are loaded from Discord and are not bundled.
 
-- Opens Discord's official web client in a desktop window.
-- Brings the three upstream plugin catalogs together in one searchable view.
-- Keeps each catalog labeled with its original source and opens the upstream
-  project for details and installation.
-- Saves bookmarked plugin sources in the app's local profile.
-- Includes a local-only game-time badge preview with editable title and time.
-- Includes a local soundboard for playing user-selected audio on this device.
+## Plugins and terms
 
-This does not bundle Discord's proprietary client files, or inject, install, or
-execute third-party plugins. Equicord,
-Vencord, and Endcord are separate client modifications with their own runtime
-and compatibility requirements; plugin compatibility is not implied by sharing
-a catalog. Client modifications may violate Discord's Terms of Service. Review
-each project's documentation and make your own decision before installing.
-The game-time badge is a cosmetic preview stored locally; it does not change or
-broadcast Discord activity or playtime. Soundboard clips play locally only and
-are not sent to voice channels or microphones.
+Plugins are managed through Endcord's in-client plugin settings. Dancord pins
+the upstream sources in `vendor/`; changing them requires reviewing and
+testing the updated plugin runtime. Client modifications may violate Discord's
+Terms of Service. Review upstream documentation before enabling plugins.
 
-## Sources
+Dancord also includes a local-only game-time badge preview and soundboard in
+the `DancordLocalTools` plugin. The preview does not change Discord presence or
+reported playtime, and selected audio plays only on the local device.
 
-- [Equicord](https://github.com/Equicord/Equicord)
-- [Vencord](https://github.com/Vendicated/Vencord)
-- [Endcord](https://github.com/Endcord/Endcord)
+Endcord, Endcord Desktop, Vencord, and Equicord are GPL-3.0-or-later projects.
+Dancord preserves their notices and license in the staged application. See
+`LICENSE` and `vendor/` for the upstream source and pinned revisions.

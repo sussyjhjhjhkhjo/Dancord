@@ -1,42 +1,12 @@
 {
   "name": "dancord",
   "version": "0.1.0",
-  "description": "A desktop wrapper for Discord's official web client with a plugin source directory",
+  "description": "A Dancord desktop client powered by the Endcord plugin runtime",
   "author": "Dancord contributors",
-  "main": "main.cjs",
   "private": true,
   "scripts": {
-    "start": "electron .",
-    "dist:win": "electron-builder --win nsis --publish never"
-  },
-  "devDependencies": {
-    "electron": "45.7.0",
-    "electron-builder": "26.18.0"
-  },
-  "build": {
-    "appId": "org.dancord.client",
-    "productName": "Dancord",
-    "win": {
-      "icon": "build/icon.ico",
-      "target": "nsis"
-    },
-    "asar": true,
-    "files": [
-      "main.cjs",
-      "index.html",
-      "styles.css",
-      "app.js",
-      "README.md",
-      "package.json"
-    ],
-    "directories": {
-      "output": "dist"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
-    }
+    "prepare:dancord": "node scripts/prepare-dancord.mjs",
+    "build:dancord": "node scripts/build-dancord.mjs",
+    "start": "node scripts/run-dancord.mjs"
   }
 }

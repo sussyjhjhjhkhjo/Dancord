@@ -13,15 +13,18 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run dist:win
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - run: npm run build:dancord
       - uses: actions/upload-artifact@v4
         with:
-          name: Dancord-Windows-Installer
-          path: dist/*.exe
+          name: Dancord-Windows-Client
+          path: build/staging/endcord/dist/Dancord-win32-x64.zip
           if-no-files-found: error
           retention-days: 30

@@ -1,0 +1,6 @@
+[submodule "vendor/endcord"]
+	path = vendor/endcord
+	url = https://github.com/Endcord/Endcord.git
+[submodule "vendor/endcord-desktop"]
+	path = vendor/endcord-desktop
+	url = https://github.com/Endcord/EndcordDesktop.git
