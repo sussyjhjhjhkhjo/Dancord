@@ -1,12 +1,14 @@
 {
   "name": "dancord",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A Dancord desktop client powered by the Endcord plugin runtime",
   "author": "Dancord contributors",
   "private": true,
   "scripts": {
     "prepare:dancord": "node scripts/prepare-dancord.mjs",
     "build:dancord": "node scripts/build-dancord.mjs",
-    "start": "node scripts/run-dancord.mjs"
+    "start": "node scripts/run-dancord.mjs",
+    "start:registry": "node --env-file=server/.env server/index.mjs",
+    "test:registry": "node --test server/test/registry.test.mjs"
   }
 }

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: Publish Dancord v0.1.0 as a GitHub release
+        description: Publish Dancord v0.2.0 as a GitHub release
         required: false
         type: boolean
         default: false
@@ -34,15 +34,15 @@ jobs:
           path: build/staging/endcord/dist/Dancord-win32-x64.zip
           if-no-files-found: error
           retention-days: 30
-      - name: Publish Dancord v0.1.0
+      - name: Publish Dancord v0.2.0
         if: github.event_name == 'workflow_dispatch' && inputs.publish_release
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          gh release create v0.1.0
+          gh release create v0.2.0
           build/staging/endcord/dist/Dancord-win32-x64.zip#Dancord-Windows-Client.zip
           --repo "$env:GITHUB_REPOSITORY"
           --target "$env:GITHUB_SHA"
-          --title "Dancord v0.1.0"
-          --notes "First downloadable Dancord client release. Portable Windows x64 ZIP; extract and run Dancord.exe. Includes the Endcord plugin runtime and Dancord's local-only game-time badge preview and soundboard tools. Discord's proprietary client is loaded from Discord and is not bundled. Unsigned build; Windows SmartScreen may show a warning."
+          --title "Dancord v0.2.0"
+          --notes "Portable Windows x64 ZIP; extract and run Dancord.exe. Includes the Endcord plugin runtime, per-user custom badges (up to 50), and profile audio. Shared badges and audio require a separately hosted Dancord Node registry; see the README. Discord's proprietary client is loaded from Discord and is not bundled. Discord mobile plugins are not supported. Unsigned build; Windows SmartScreen may show a warning."
           --latest

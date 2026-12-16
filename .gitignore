@@ -2,3 +2,5 @@ node_modules/
 dist/
 release/
 build/staging/
+server/.env
+server/data/

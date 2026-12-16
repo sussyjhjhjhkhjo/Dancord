@@ -76,7 +76,7 @@ replaceRequired("desktop/src/main.ts", [
 ]);
 
 replaceRequired("desktop/app.json", [
-  ['"version": "1.0.0"', '"version": "0.1.0"']
+  ['"version": "1.0.0"', '"version": "0.2.0"']
 ]);
 
 replaceRequired("scripts/build/buildDesktopApp.mjs", [

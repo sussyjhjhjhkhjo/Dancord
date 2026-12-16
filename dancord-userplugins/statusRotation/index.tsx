@@ -5,9 +5,10 @@
  */
 
 import definePlugin from "@utils/types";
-import { React, useEffect, useState } from "@webpack/common";
+import { React, useEffect, useState, UserStore } from "@webpack/common";
 
 const DEFAULT_STATUSES = "Working\nGaming\nListening to music";
+const isAllowedUser = () => UserStore.getCurrentUser()?.username === "comittedincest";
 
 function StatusRotationSettings() {
     const [statusList, setStatusList] = useState(DEFAULT_STATUSES);
@@ -16,12 +17,16 @@ function StatusRotationSettings() {
     const statuses = statusList.split(/\r?\n/).map(status => status.trim()).filter(Boolean);
 
     useEffect(() => {
-        if (!running || statuses.length < 2) return;
+        if (!isAllowedUser() || !running || statuses.length < 2) return;
         const timer = setInterval(() => {
             setCurrentIndex(index => (index + 1) % statuses.length);
         }, 1000);
         return () => clearInterval(timer);
     }, [running, statuses.length]);
+
+    if (!isAllowedUser()) {
+        return <p>This plugin is only available to Discord user @comittedincest.</p>;
+    }
 
     const currentStatus = statuses[currentIndex % Math.max(statuses.length, 1)] ?? "";
 

@@ -44,19 +44,11 @@ const badgePreviewGame = document.querySelector("#badge-preview-game");
 const badgePreviewTime = document.querySelector("#badge-preview-time");
 const badgeStorageKey = "dancord-local-badge";
 const defaultBadge = { game: "Sample Game", hours: 12, minutes: 34 };
-const soundFilesInput = document.querySelector("#sound-files");
-const soundListElement = document.querySelector("#sound-list");
-const soundStatus = document.querySelector("#sound-status");
-const stopSoundButton = document.querySelector("#stop-sound");
-const playableExtensions = new Set(["mp3", "wav", "ogg", "m4a", "flac", "webm"]);
 
 let activeFilter = "All";
 let activeView = "catalog";
 let savedSources = loadSaved();
 let badgeSettings = loadBadgeSettings();
-let soundClips = [];
-let activeAudio = null;
-let activeObjectUrl = null;
 
 function loadSaved() {
   try {
@@ -105,72 +97,6 @@ function renderBadge() {
   badgeMinutesInput.value = String(badgeSettings.minutes);
   badgePreviewGame.textContent = badgeSettings.game.trim() || "Game title";
   badgePreviewTime.textContent = `${badgeSettings.hours}h ${String(badgeSettings.minutes).padStart(2, "0")}m`;
-}
-
-function stopLocalPlayback() {
-  if (activeAudio) {
-    activeAudio.onended = null;
-    activeAudio.onerror = null;
-    activeAudio.pause();
-    activeAudio.currentTime = 0;
-  }
-  if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-  activeAudio = null;
-  activeObjectUrl = null;
-  stopSoundButton.disabled = true;
-}
-
-function renderSoundClips() {
-  soundListElement.replaceChildren();
-  if (soundClips.length === 0) {
-    const emptyMessage = document.createElement("p");
-    emptyMessage.className = "sound-empty";
-    emptyMessage.textContent = "Your selected clips will appear here.";
-    soundListElement.append(emptyMessage);
-    return;
-  }
-
-  soundClips.forEach(file => {
-    const item = document.createElement("div");
-    item.className = "sound-item";
-
-    const name = document.createElement("span");
-    name.className = "sound-name";
-    name.textContent = file.name;
-    name.title = file.name;
-
-    const playButton = document.createElement("button");
-    playButton.className = "sound-play";
-    playButton.type = "button";
-    playButton.textContent = "Play locally";
-    playButton.setAttribute("aria-label", `Play ${file.name} locally`);
-    playButton.addEventListener("click", () => playLocalClip(file));
-
-    item.append(name, playButton);
-    soundListElement.append(item);
-  });
-}
-
-function playLocalClip(file) {
-  stopLocalPlayback();
-  activeObjectUrl = URL.createObjectURL(file);
-  activeAudio = new Audio(activeObjectUrl);
-  stopSoundButton.disabled = false;
-  soundStatus.textContent = `Playing locally: ${file.name}`;
-
-  activeAudio.onended = () => {
-    stopLocalPlayback();
-    soundStatus.textContent = "Playback finished.";
-  };
-  activeAudio.onerror = () => {
-    stopLocalPlayback();
-    soundStatus.textContent = `This browser could not play ${file.name}.`;
-  };
-  activeAudio.play().catch(error => {
-    stopLocalPlayback();
-    soundStatus.textContent = `Could not play ${file.name}.`;
-    console.error("Local audio playback failed.", error);
-  });
 }
 
 function render() {
@@ -280,28 +206,6 @@ document.querySelector("#reset-badge").addEventListener("click", () => {
   saveBadgeSettings();
   renderBadge();
 });
-
-soundFilesInput.addEventListener("change", event => {
-  stopLocalPlayback();
-  const selectedFiles = Array.from(event.target.files || []);
-  const acceptedFiles = selectedFiles.filter(file => {
-    const extension = file.name.split(".").pop().toLowerCase();
-    return file.type.startsWith("audio/") || playableExtensions.has(extension);
-  });
-  soundClips = acceptedFiles;
-  renderSoundClips();
-  soundStatus.textContent = acceptedFiles.length === selectedFiles.length
-    ? `${acceptedFiles.length} clip${acceptedFiles.length === 1 ? "" : "s"} ready for local playback.`
-    : `${acceptedFiles.length} audio clip${acceptedFiles.length === 1 ? "" : "s"} ready; non-audio files were skipped.`;
-  soundFilesInput.value = "";
-});
-
-stopSoundButton.addEventListener("click", () => {
-  stopLocalPlayback();
-  soundStatus.textContent = "Playback stopped.";
-});
-
-window.addEventListener("beforeunload", stopLocalPlayback);
 
 document.addEventListener("keydown", event => {
   if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {

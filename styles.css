@@ -212,22 +212,6 @@ kbd { padding: 2px 4px; border: 1px solid #ffffff18; border-radius: 3px; color: 
 .badge-time-row span { color: #858794; font-size: 8px; font-weight: 700; letter-spacing: .7px; }
 .badge-time-row strong { color: #8be8c7; font: 600 12px "Space Grotesk",sans-serif; }
 .badge-local-note { display: block; margin-top: 10px; color: #737582; font-size: 8px; }
-.soundboard-section { padding-top: 40px; }
-.soundboard-card { margin-top: 17px; padding: 19px; border: 1px solid #ffffff0d; border-radius: 9px; background: #202127; }
-.soundboard-card > p { margin: 0; color: #a1a3af; font-size: 11px; line-height: 1.65; }
-.soundboard-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 15px; }
-#sound-files { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
-#sound-files:focus-visible + .sound-list { outline: 1px solid var(--purple); }
-.upload-sounds, .sound-play { display: inline-flex; align-items: center; justify-content: center; min-height: 31px; padding: 0 10px; border: 1px solid #a38bff43; border-radius: 5px; background: #a38bff14; color: #cbbfff; cursor: pointer; font-size: 9px; font-weight: 600; }
-.upload-sounds:hover, .sound-play:hover { background: #a38bff25; color: #e2dcff; }
-.soundboard-toolbar .reset-badge { margin: 0; min-height: 31px; }
-.soundboard-toolbar .reset-badge:disabled { opacity: .45; cursor: not-allowed; }
-#sound-status { color: #858794; font-size: 9px; }
-.sound-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 15px; }
-.sound-item { min-width: 0; display: flex; align-items: center; gap: 9px; padding: 8px; border: 1px solid #ffffff0c; border-radius: 6px; background: #191a20; }
-.sound-name { min-width: 0; flex: 1; overflow: hidden; color: #c5c6cf; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.sound-play { min-height: 27px; padding: 0 8px; font-size: 8px; }
-.sound-empty { grid-column: 1/-1; margin: 0; padding: 12px; border: 1px dashed #ffffff13; border-radius: 6px; color: #777987; text-align: center; font-size: 9px; }
 .footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 38px; padding-top: 13px; border-top: 1px solid var(--line); color: #727481; font-size: 9px; }
 
 @media (max-width: 1000px) {
@@ -254,7 +238,6 @@ kbd { padding: 2px 4px; border: 1px solid #ffffff18; border-radius: 3px; color: 
   .source-card { min-height: 205px; }
   .local-plugin-card { grid-template-columns: minmax(0,1fr); }
   .badge-fields { grid-template-columns: minmax(0,1fr) 78px 78px; }
-  .sound-list { grid-template-columns: minmax(0,1fr); }
   .footer { flex-direction: column; }
 }
 

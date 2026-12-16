@@ -117,7 +117,11 @@ function installMenu() {
       submenu: [
         {
           label: "Dancord on GitHub",
-          click: () => openExternal("https://github.com/sussyjhjhjhkhjo/unified-discord-client")
+          click: () => openExternal("https://github.com/NotGigachad100/Dancord")
+        },
+        {
+          label: "Star Dancord on GitHub",
+          click: () => openExternal("https://github.com/NotGigachad100/Dancord")
         },
         {
           label: "Discord Terms of Service",
